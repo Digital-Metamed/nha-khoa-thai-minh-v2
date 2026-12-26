@@ -68,3 +68,4 @@
 @keyframes tm-enter-right{from{opacity:.55;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:700px){.homepage .scroll-progress{height:2px}.homepage .motion-reveal.in-view{animation-duration:.5s;animation-delay:0ms}}
 @media(prefers-reduced-motion:reduce){.homepage .scroll-progress span{will-change:auto}.homepage .motion-reveal.in-view{animation:none!important}.homepage .service-card:hover,.homepage .usp-card:hover,.homepage .promo-card:hover,.homepage .cert-item:hover{transform:none}}
+@media(max-width:600px){.homepage .hero-brand-slide img{object-position:12% center}}

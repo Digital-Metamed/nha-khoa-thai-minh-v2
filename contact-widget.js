@@ -5,7 +5,8 @@
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-2 2c1.5 2.8 3.2 4.5 6 6l2-2 5 2v4c0 1-.8 2-2 2C9 22 2 15 2 5c0-1.2 1-2 2-2z"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 14h3M13 14h3M8 18h3"/></svg>',
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8 9 9 0 0 1-4-.9L3 20l1.8-4.7A8 8 0 1 1 20 11z"/><path d="M8 11h8M8 14h5"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6 7-13a7 7 0 1 0-14 0c0 7 7 13 7 13z"/><circle cx="12" cy="9" r="2"/></svg>'
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6 7-13a7 7 0 1 0-14 0c0 7 7 13 7 13z"/><circle cx="12" cy="9" r="2"/></svg>',
+    messenger: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.8 3 3 6.7 3 11.5c0 2.7 1.2 4.8 3.2 6.3L6 21l3.1-1.7c.9.3 1.9.4 2.9.4 5.2 0 9-3.6 9-8.2S17.2 3 12 3z"/><path d="m6.8 14 4.1-4.3 2.7 2.2 3.6-2.2-4.1 4.3-2.7-2.2z"/></svg>'
   };
   const widget = document.createElement('div');
   widget.className = 'contact-widget';
@@ -13,10 +14,10 @@
     <div class="contact-panel" id="contact-panel" hidden>
       <div class="contact-panel-head"><div><strong>Hỗ trợ Nha khoa Thái Minh</strong><small>Kênh liên hệ đang cập nhật · Bản demo</small></div><button type="button" class="contact-panel-close" aria-label="Đóng hỗ trợ">×</button></div>
       <div class="contact-actions">
-        <button type="button" class="contact-action" data-contact="booking"><span class="contact-action-icon">${icon.calendar}</span><span>Đặt lịch hẹn</span></button>
-        <button type="button" class="contact-action" data-contact="address"><span class="contact-action-icon">${icon.pin}</span><span>Địa chỉ<small>Chờ cập nhật</small></span></button>
-        <button type="button" class="contact-action" data-contact="messenger"><span class="contact-action-icon chat-brand">M</span><span>Chat Messenger<small>Chờ liên kết chính thức</small></span></button>
-        <button type="button" class="contact-action" data-contact="zalo"><span class="contact-action-icon chat-brand">Zalo</span><span>Chat Zalo<small>Chờ liên kết chính thức</small></span></button>
+        <button type="button" class="contact-action" data-contact="booking" aria-label="Đặt lịch hẹn" title="Đặt lịch hẹn"><span class="contact-action-icon">${icon.calendar}</span><span>Đặt lịch hẹn</span></button>
+        <button type="button" class="contact-action" data-contact="address" aria-label="Địa chỉ" title="Địa chỉ"><span class="contact-action-icon">${icon.pin}</span><span>Địa chỉ<small>Chờ cập nhật</small></span></button>
+        <button type="button" class="contact-action" data-contact="messenger" aria-label="Chat Messenger" title="Chat Messenger"><span class="contact-action-icon chat-brand">${icon.messenger}</span><span>Chat Messenger<small>Chờ liên kết chính thức</small></span></button>
+        <button type="button" class="contact-action" data-contact="zalo" aria-label="Chat Zalo" title="Chat Zalo"><span class="contact-action-icon chat-brand">Zalo</span><span>Chat Zalo<small>Chờ liên kết chính thức</small></span></button>
       </div><p class="contact-status" role="status" aria-live="polite"></p>
     </div>
     <div class="mobile-contact-bar" role="group" aria-label="Liên hệ nhanh">
@@ -28,23 +29,23 @@
   const panel = widget.querySelector('.contact-panel');
   const toggles = [widget.querySelector('.contact-fab'), widget.querySelector('.mobile-chat')];
   const status = widget.querySelector('.contact-status');
-  function setOpen(open) {
-    panel.hidden = !open;
-    toggles.forEach(button => button.setAttribute('aria-expanded', String(open)));
-    if (open) status.textContent = '';
+  function setOpen() {
+    panel.hidden = false;
+    toggles.forEach(button => button.setAttribute('aria-expanded', 'true'));
   }
-  toggles.forEach(button => button.addEventListener('click', () => setOpen(panel.hidden)));
-  widget.querySelector('.contact-panel-close').addEventListener('click', () => setOpen(false));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
-  document.addEventListener('click', event => { if (!widget.contains(event.target)) setOpen(false); });
+  setOpen();
+  toggles.forEach(button => button.addEventListener('click', () => {
+    setOpen();
+    status.textContent = 'Chọn một biểu tượng liên hệ phía trên để tiếp tục.';
+  }));
   function openBooking() {
     setOpen(false);
     if (document.getElementById('listing-booking-dialog')) {
       document.getElementById('listing-header-book').click();
       return;
     }
-    const target = document.getElementById('booking');
-    if (target) { target.scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#booking'); return; }
+    const target = document.getElementById('booking') || document.getElementById('consultation');
+    if (target) { target.scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', `#${target.id}`); return; }
     location.href = 'index.html#booking';
   }
   widget.querySelectorAll('[data-contact]').forEach(button => button.addEventListener('click', () => {

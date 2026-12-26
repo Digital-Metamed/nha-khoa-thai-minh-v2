@@ -23,3 +23,4 @@
 .nav-book-mobile{display:none}@media(max-width:850px){.nav-book-mobile{display:block;width:100%;border:1px solid #333;background:#333;color:#fff;padding:12px;text-align:left;font-size:13px;margin-top:8px}}
 
 .promotion-list-card{scroll-margin-top:95px}.promotion-list-card:target{outline:2px solid #555;outline-offset:3px}.promo-card .text-button{display:inline-block}
+#promotion-listing{padding-top:48px}

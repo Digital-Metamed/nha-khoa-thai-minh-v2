@@ -34,3 +34,31 @@
 }
 @keyframes tm-chat-nudge{0%,84%,100%{transform:rotate(0)}87%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}93%{transform:rotate(-3deg)}96%{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.mobile-contact-bar .mobile-chat-icon{animation:none}}
+/* Floating contact shortcuts: each option is its own fixed-feeling action, without a surrounding box. */
+.contact-widget .contact-panel{right:0;bottom:78px;width:224px;max-width:calc(100vw - 32px);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#72151c}
+.contact-widget .contact-panel-head{display:none}
+.contact-widget .contact-actions{gap:9px;justify-items:end}
+.contact-widget .contact-action{width:auto;min-width:184px;min-height:49px;flex-direction:row-reverse;justify-content:space-between;gap:8px;padding:7px 8px 7px 15px;border:1px solid #e9d8d6;border-radius:27px;background:#fff;box-shadow:0 7px 20px #43151b24;color:#52171c;font-size:11px;animation:tm-contact-rise .22s ease both}
+.contact-widget .contact-action:nth-child(2){animation-delay:.04s}.contact-widget .contact-action:nth-child(3){animation-delay:.08s}.contact-widget .contact-action:nth-child(4){animation-delay:.12s}
+.contact-widget .contact-action-icon{width:34px;height:34px;border-radius:50%;background:#9d1c23;color:#f2d58d}
+.contact-widget .contact-action small{font-size:9px;line-height:1.3}
+.contact-widget .contact-status:not(:empty){margin:9px 0 0;padding:9px 12px;border:1px solid #e9d8d6;border-radius:12px;background:#fff;box-shadow:0 7px 20px #43151b20;color:#72151c}
+@keyframes tm-contact-rise{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:700px){.contact-widget .contact-panel{right:12px;left:auto;bottom:calc(96px + env(safe-area-inset-bottom));width:224px;max-width:calc(100vw - 24px)}.contact-widget .contact-action{pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.contact-widget .contact-action{animation:none}}
+/* Compact vertical icon launcher. Labels remain available to screen readers and as tooltips. */
+.contact-widget .contact-panel{right:3px;bottom:78px;width:58px;max-width:none}
+.contact-widget .contact-actions{display:grid;justify-items:center;gap:7px}
+.contact-widget .contact-action{position:relative;display:grid;place-items:center;width:54px;min-width:0;height:54px;min-height:0;padding:0;border:1px solid #e9d8d6;border-radius:16px;background:#fff;box-shadow:0 6px 16px #43151b24}
+.contact-widget .contact-action>span:not(.contact-action-icon){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.contact-widget .contact-action-icon{width:38px;height:38px;border-radius:50%;background:#9d1c23;color:#f2d58d}
+.contact-widget .contact-action-icon.chat-brand{font-size:15px}
+.contact-widget .contact-action-icon.chat-brand:has(+span){letter-spacing:-.03em}
+.contact-widget .contact-action[data-contact="zalo"] .contact-action-icon{font-size:10px}
+.contact-widget .contact-action:hover,.contact-widget .contact-action:focus-visible{background:#fff5ea;transform:translateX(-3px)}
+.contact-widget .contact-status:not(:empty){position:absolute;right:68px;bottom:0;width:220px;max-width:calc(100vw - 110px);margin:0;text-align:left}
+@media(max-width:700px){.contact-widget .contact-panel{right:15px;left:auto;bottom:calc(96px + env(safe-area-inset-bottom));width:58px}}
+.contact-widget .contact-action[data-contact="messenger"] .contact-action-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+/* Center the circular glyph independently of the visually hidden label. */
+.contact-widget .contact-action{display:flex;align-items:center;justify-content:center}
+.contact-widget .contact-action-icon{flex:none}

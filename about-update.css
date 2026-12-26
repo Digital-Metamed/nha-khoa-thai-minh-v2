@@ -1,0 +1,9 @@
+/* Section descriptions for the About page. */
+#about-intro .about-lead,#about-values .about-lead,#about-vision .about-lead,#about-achievements .about-lead,#about-facilities .about-lead,#about-commitments .about-lead{margin:0 0 20px;max-width:540px;color:#5e5152;font-size:15px;line-height:1.85}
+#about-values .values-branches>div{align-items:flex-start;flex-wrap:wrap;gap:5px 10px}
+#about-values .values-branches>div strong{min-width:65px}
+#about-values .values-branches>div small{flex-basis:calc(100% - 49px);margin-left:39px;color:#675a5b;font-size:11px;line-height:1.5}
+@media(max-width:600px){#about-intro .about-lead,#about-values .about-lead,#about-vision .about-lead,#about-achievements .about-lead,#about-facilities .about-lead,#about-commitments .about-lead{font-size:14px;line-height:1.75}}
+/* Alternate the vision section against the following certificates section. */
+#about-vision .about-text{order:0}
+#about-vision .about-collage{order:1}
