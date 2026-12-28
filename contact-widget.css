@@ -62,3 +62,14 @@
 /* Center the circular glyph independently of the visually hidden label. */
 .contact-widget .contact-action{display:flex;align-items:center;justify-content:center}
 .contact-widget .contact-action-icon{flex:none}
+/* Quick actions: call, raised appointment, chat. */
+@media(max-width:700px){
+ .mobile-contact-bar .mobile-book{transform:translateY(-14px);gap:0;padding:0;color:#fff}
+ .mobile-contact-bar .mobile-book-icon{width:59px;height:59px;display:grid;place-items:center;border:4px solid #fff;border-radius:50%;background:#9d1c23;color:#f2d58d;box-shadow:0 0 0 1px #d4ac55,0 5px 14px #41151b33}
+ .mobile-contact-bar .mobile-book-icon svg{width:27px;height:27px}
+ .mobile-contact-bar .mobile-book-label{font-size:11px;padding:3px 12px;margin-top:-3px;border-radius:100px;background:#9d1c23;color:#f2d58d}
+ .mobile-contact-bar .mobile-chat{transform:none;gap:4px;color:#72151c}
+ .mobile-contact-bar .mobile-chat-icon{width:auto;height:auto;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:#72151c;box-shadow:none;animation:none}
+ .mobile-contact-bar .mobile-chat-icon svg{width:29px;height:29px}
+ .mobile-contact-bar .mobile-chat-label{font-size:12px;padding:0;margin:0;border-radius:0;background:transparent;color:#72151c}
+}

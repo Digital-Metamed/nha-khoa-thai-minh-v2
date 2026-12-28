@@ -22,8 +22,8 @@
     </div>
     <div class="mobile-contact-bar" role="group" aria-label="Liên hệ nhanh">
       <button type="button" data-contact="phone">${icon.phone}<span>Gọi ngay</span></button>
+      <button type="button" class="mobile-book" data-contact="booking"><span class="mobile-book-icon">${icon.calendar}</span><span class="mobile-book-label">Đặt hẹn</span></button>
       <button type="button" class="mobile-chat" aria-expanded="false"><span class="mobile-chat-icon">${icon.chat}</span><span class="mobile-chat-label">Chat ngay</span></button>
-      <button type="button" data-contact="booking">${icon.calendar}<span>Đặt hẹn</span></button>
     </div>`;
   document.body.append(widget);
   const panel = widget.querySelector('.contact-panel');
