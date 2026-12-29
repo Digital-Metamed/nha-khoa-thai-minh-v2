@@ -32,3 +32,5 @@ PDF không có chân dung bác sĩ đã xác thực, video khai trương hoặc 
 | `assets/hero-album-02.webp` | AI tạo cho demo | Banner album: khay chỉnh nha | Hình sản phẩm minh họa, không phải thông tin sản phẩm hoặc ưu đãi đã xác nhận |
 
 Thư viện Chứng nhận hiện hiển thị các **phối cảnh 3D của không gian** từ PDF nội thất, không hiển thị giấy chứng nhận thật. Các thẻ được gắn nhãn chờ tài liệu xác thực. Sáu thẻ dịch vụ giữ icon SVG theo cấu trúc đã duyệt.
+
+Các biểu tượng mạng xã hội Facebook, Zalo, YouTube và TikTok trong footer dùng SVG từ Simple Icons v15 (jsDelivr), lưu cục bộ trong `assets/social-*.svg`. Tên thương hiệu và logo thuộc chủ sở hữu tương ứng; liên kết tài khoản chính thức chưa được cung cấp.

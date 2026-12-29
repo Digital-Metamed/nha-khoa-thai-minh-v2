@@ -13,3 +13,5 @@
 @media(max-width:700px){.feedback-card{padding:30px 22px}.feedback-fields{grid-template-columns:1fr}.feedback-star span{font-size:36px}}
 .feedback-form label.feedback-star span{color:#eed6d8}.feedback-form label.feedback-star.lit span{color:#d4ac55}
 .feedback-form label.feedback-star:hover span{transform:scale(1.08)}
+
+.feedback-fields label{display:grid;grid-template-rows:minmax(20px,auto) auto;align-content:start;gap:9px}.feedback-fields .feedback-field-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;min-height:20px}.feedback-fields .feedback-field-title small{font-size:11px;font-weight:500;color:#655d5c}.feedback-fields input[type=text],.feedback-fields select{height:59px}
